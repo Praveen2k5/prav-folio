@@ -3,6 +3,7 @@ import { Github, Linkedin, Instagram, Sparkles } from "lucide-react";
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -34,13 +35,19 @@ const Navigation = () => {
         className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
           scrolled ? "scale-95" : "scale-100"
         }`}
+        onMouseEnter={() => setIsHovered(true)}
+        onMouseLeave={() => setIsHovered(false)}
       >
         <div className="relative">
-          {/* Glow effect */}
-          <div className="absolute inset-0 bg-gradient-button opacity-20 blur-xl rounded-full animate-glow" />
+          {/* Glow effect - enhanced on hover */}
+          <div className={`absolute inset-0 bg-gradient-button blur-xl rounded-full animate-glow transition-opacity duration-500 ${
+            isHovered ? "opacity-40" : "opacity-20"
+          }`} />
           
           {/* Main nav container */}
-          <div className="relative bg-card/80 backdrop-blur-xl border border-primary/20 rounded-full px-8 py-4 shadow-2xl">
+          <div className={`relative bg-card/80 backdrop-blur-xl border rounded-full px-8 py-4 shadow-2xl transition-all duration-500 ${
+            isHovered ? "border-primary/40 bg-card/90" : "border-primary/20"
+          }`}>
             {/* Animated border */}
             <div className="absolute inset-0 rounded-full bg-gradient-button opacity-0 hover:opacity-10 transition-opacity" />
             
@@ -64,20 +71,31 @@ const Navigation = () => {
               {/* Separator */}
               <div className="w-px h-6 bg-gradient-to-b from-transparent via-primary/30 to-transparent" />
 
-              {/* Nav items */}
+              {/* Nav items - enhanced visibility on navbar hover */}
               <div className="hidden lg:flex items-center gap-6">
                 {navItems.map((item, index) => (
                   <button
                     key={item}
                     onClick={() => scrollToSection(item.toLowerCase())}
-                    className="relative text-sm font-medium text-foreground/80 hover:text-foreground transition-colors group"
-                    style={{ animationDelay: `${index * 0.1}s` }}
+                    className={`relative text-sm font-semibold transition-all duration-300 group ${
+                      isHovered 
+                        ? "text-foreground scale-110" 
+                        : "text-foreground/60 scale-100"
+                    }`}
+                    style={{ 
+                      animationDelay: `${index * 0.1}s`,
+                      transitionDelay: `${index * 0.05}s`
+                    }}
                   >
                     {item}
                     {/* Animated dot indicator */}
-                    <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-primary rounded-full opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <span className={`absolute -bottom-1 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-primary rounded-full transition-all duration-300 ${
+                      isHovered ? "opacity-100 scale-100" : "opacity-0 scale-0"
+                    } group-hover:!opacity-100 group-hover:!scale-150 group-hover:shadow-glow-pink`} />
                     {/* Expanding underline */}
                     <span className="absolute -bottom-1 left-0 w-0 h-px bg-gradient-button group-hover:w-full transition-all duration-300" />
+                    {/* Background highlight on hover */}
+                    <span className="absolute inset-0 -z-10 bg-gradient-button opacity-0 group-hover:opacity-10 rounded-lg blur-sm transition-opacity duration-300" />
                   </button>
                 ))}
               </div>
@@ -85,20 +103,27 @@ const Navigation = () => {
               {/* Separator */}
               <div className="w-px h-6 bg-gradient-to-b from-transparent via-primary/30 to-transparent hidden lg:block" />
 
-              {/* Social links */}
+              {/* Social links - enhanced on navbar hover */}
               <div className="flex items-center gap-3">
-                {socialLinks.map((social) => (
+                {socialLinks.map((social, index) => (
                   <a
                     key={social.label}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group relative w-9 h-9 flex items-center justify-center rounded-full bg-muted/50 hover:bg-gradient-button transition-all duration-300 hover:scale-110"
+                    className={`group relative w-9 h-9 flex items-center justify-center rounded-full transition-all duration-300 hover:scale-125 ${
+                      isHovered 
+                        ? "bg-muted/80 scale-110" 
+                        : "bg-muted/50 scale-100"
+                    }`}
+                    style={{ transitionDelay: `${index * 0.05}s` }}
                     aria-label={social.label}
                   >
                     {/* Icon glow on hover */}
-                    <div className="absolute inset-0 rounded-full bg-gradient-button opacity-0 group-hover:opacity-30 blur-md transition-opacity" />
-                    <social.icon className="w-4 h-4 text-foreground/60 group-hover:text-background transition-colors relative z-10" />
+                    <div className="absolute inset-0 rounded-full bg-gradient-button opacity-0 group-hover:opacity-40 blur-md transition-opacity" />
+                    <social.icon className={`w-4 h-4 transition-colors relative z-10 ${
+                      isHovered ? "text-foreground/80" : "text-foreground/60"
+                    } group-hover:text-background`} />
                   </a>
                 ))}
               </div>
