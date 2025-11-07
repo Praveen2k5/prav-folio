@@ -1,59 +1,63 @@
 import { ExternalLink, Sparkles } from "lucide-react";
+import projectBloodImg from "@/assets/image.png";
+import projectCarpoolImg from "@/assets/car.png";
 
 const Projects = () => {
   const projects = [
     {
-      title: "Character Design",
-      category: "3D Modeling",
+      title: "AI Voice Receptionist",
+      category: "AI/Voice",
       color: "from-primary to-secondary",
-      description: "Expressive anime character with detailed textures"
+      description: "Voice‑only assistant that manages appointments and queries using speech recognition and NLU.",
     },
     {
-      title: "Product Visualization",
-      category: "Rendering",
+      title: "Blood Donation Platform",
+      category: "Web Platform",
       color: "from-secondary to-accent",
-      description: "Photorealistic product renders with studio lighting"
+      description: "Flask + SQL platform connecting donors and receivers with a simple, request‑first workflow.",
+      image: projectBloodImg,
     },
     {
-      title: "Motion Graphics",
-      category: "Animation",
+      title: "Carpooling App",
+      category: "Mobile App",
       color: "from-accent to-primary",
-      description: "Dynamic animated sequences for branding"
+      description: "React Native app to match commuters using geolocation with safety‑focused features.",
+      image: projectCarpoolImg,
     },
     {
-      title: "Environment Art",
-      category: "3D Modeling",
+      title: "Outfit Suggestor (OOTD)",
+      category: "Mobile App",
       color: "from-primary to-accent",
-      description: "Immersive 3D environments and landscapes"
+      description: "React Native app to manage your closet, track clean/dirty status, and save favorite outfits.",
     },
     {
-      title: "Brand Assets",
-      category: "Rendering",
+      title: "Coming Soon",
+      category: "Project",
       color: "from-secondary to-primary",
-      description: "High-quality 3D brand visualization"
+      description: "New build in progress — stay tuned.",
     },
     {
-      title: "Character Animation",
-      category: "Animation",
+      title: "Coming Soon",
+      category: "Project",
       color: "from-accent to-secondary",
-      description: "Fluid character movements and expressions"
-    }
+      description: "New build in progress — stay tuned.",
+    },
   ];
 
   return (
     <section id="projects" className="py-20 relative overflow-hidden bg-gradient-to-b from-background to-muted/20">
-      <div className="container mx-auto px-6">
-        <h2 className="text-5xl md:text-6xl font-heading font-bold text-center mb-8 gradient-text">
+      <div className="container mx-auto px-4 sm:px-6">
+        <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-center mb-8 gradient-text">
           Featured Projects
         </h2>
-        <p className="text-center text-muted-foreground text-lg mb-16 max-w-2xl mx-auto">
-          A selection of recent work showcasing 3D modeling, rendering, and animation projects
+        <p className="text-center text-muted-foreground text-base sm:text-lg mb-12 sm:mb-16 max-w-2xl mx-auto px-2">
+          A selection of recent software projects across AI, web platforms, and mobile apps
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 max-w-7xl mx-auto">
           {projects.map((project, index) => (
             <div
-              key={project.title}
+              key={`${project.title}-${index}`}
               className="group relative aspect-square rounded-3xl overflow-hidden cursor-pointer transition-all duration-500"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
@@ -63,16 +67,29 @@ const Projects = () => {
               {/* Gradient background with enhanced glow */}
               <div className={`absolute inset-2 bg-gradient-to-br ${project.color} rounded-2xl opacity-90 transition-all duration-500 group-hover:opacity-100 group-hover:shadow-2xl`} />
               
+              {/* Optional project image layer (styled to match theme) */}
+              {"image" in project && project.image ? (
+                <img
+                  src={project.image as string}
+                  alt={project.title}
+                  className="absolute inset-2 w-[calc(100%-1rem)] h-[calc(100%-1rem)] object-cover rounded-2xl opacity-90 transition-opacity duration-500 select-none pointer-events-none"
+                />
+              ) : null}
+              
               {/* Animated border glow */}
               <div className="absolute inset-0 rounded-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500">
                 <div className={`absolute inset-0 rounded-3xl bg-gradient-to-br ${project.color} blur-xl opacity-50`} />
               </div>
 
-              {/* Glass morphism overlay */}
-              <div className="absolute inset-2 rounded-2xl bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm" />
+              {/* Glass morphism overlay (lighter when image is present) */}
+              <div
+                className={`absolute inset-2 rounded-2xl bg-gradient-to-br from-white/5 to-transparent backdrop-blur-sm ${
+                  ("image" in project && project.image) ? "opacity-70" : ""
+                }`}
+              />
               
-              {/* Grid pattern overlay */}
-              <div className="absolute inset-0 opacity-[0.15]">
+              {/* Grid pattern overlay (less opaque over photos) */}
+              <div className={`absolute inset-0 ${("image" in project && project.image) ? "opacity-[0.08]" : "opacity-[0.15]"}`}>
                 <div className="absolute inset-0" style={{
                   backgroundImage: 'linear-gradient(to right, rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.1) 1px, transparent 1px)',
                   backgroundSize: '20px 20px'

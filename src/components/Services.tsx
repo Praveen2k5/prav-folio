@@ -5,27 +5,27 @@ const Services = () => {
     {
       number: "01",
       icon: Box,
-      title: "3D Modeling",
-      description: "Creation of detailed high-poly characters, props, and environments tailored to your creative vision. Ideal for games, products, and visualizations."
+      title: "Web & API Development",
+      description: "Build secure, scalable REST APIs and backend services using Python (Flask) and SQL. Clean architecture, validation, and deployment‑ready endpoints."
     },
     {
       number: "02",
       icon: Sparkles,
-      title: "Rendering",
-      description: "High-quality photorealistic renders that showcase designs with realistic lighting, textures, and shadows for stunning visual impact."
+      title: "Mobile App Development",
+      description: "Cross‑platform apps with React Native. Geolocation, forms, API integration, and smooth UX—built with modern tooling and best practices."
     },
     {
       number: "03",
       icon: Film,
-      title: "Animation",
-      description: "Bringing 3D models to life with smooth character animations, product demos, and cinematic motion graphics."
+      title: "AI & Data Prototyping",
+      description: "Rapid ML/data prototypes: data wrangling (Pandas/NumPy), simple NLP, and clear visualizations for quick insights and demos."
     }
   ];
 
   return (
     <section id="services" className="py-20 relative overflow-hidden">
-      <div className="container mx-auto px-6">
-        <h2 className="text-6xl md:text-8xl font-heading font-black text-center mb-16 tracking-tight">
+      <div className="container mx-auto px-4 sm:px-6">
+        <h2 className="text-5xl sm:text-6xl md:text-8xl font-heading font-black text-center mb-12 sm:mb-16 tracking-tight">
           <span className="gradient-text text-shadow-glow">SERVICES</span>
         </h2>
 
@@ -38,7 +38,7 @@ const Services = () => {
             >
               <div className="absolute inset-0 bg-gradient-button opacity-0 group-hover:opacity-5 transition-opacity duration-500" />
               
-              <div className="relative p-8 md:p-12 flex flex-col md:flex-row gap-8 items-start">
+              <div className="relative p-6 sm:p-8 md:p-12 flex flex-col md:flex-row gap-6 md:gap-8 items-start">
                 <div className="flex-shrink-0">
                   <div className="text-7xl md:text-9xl font-heading font-black text-primary/20 group-hover:text-primary/40 transition-colors">
                     {service.number}
@@ -50,11 +50,11 @@ const Services = () => {
                     <div className="w-12 h-12 bg-gradient-button rounded-xl flex items-center justify-center">
                       <service.icon className="w-6 h-6 text-background" />
                     </div>
-                    <h3 className="text-3xl md:text-4xl font-heading font-bold">
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold">
                       {service.title}
                     </h3>
                   </div>
-                  <p className="text-lg text-muted-foreground leading-relaxed">
+                  <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
                     {service.description}
                   </p>
                 </div>

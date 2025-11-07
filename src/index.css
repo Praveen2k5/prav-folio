@@ -91,6 +91,36 @@ All colors MUST be HSL.
 }
 
 @layer utilities {
+  /* AOS base */
+  .aos-init {
+    transform: translateY(var(--aos-parallax-y, 0px));
+    filter: blur(0.001px);
+    will-change: transform, opacity, filter;
+    transition: transform 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 1200ms cubic-bezier(0.22, 1, 0.36, 1),
+                filter 1200ms cubic-bezier(0.22, 1, 0.36, 1);
+    /* Default visible when JS is not running */
+    opacity: 1;
+  }
+  /* Only hide/reveal when JS is enabled */
+  .js .aos-init { opacity: 0; }
+  .js .aos-in { opacity: 1; filter: blur(0); }
+
+  /* Apply initial transforms only when JS is enabled */
+  .js .aos-variant-fade-up { transform: translate3d(0, 30px, 0) translateY(var(--aos-parallax-y, 0px)); }
+  .js .aos-variant-slide-left { transform: translate3d(40px, 0, 0) translateY(var(--aos-parallax-y, 0px)); }
+  .js .aos-variant-slide-right { transform: translate3d(-40px, 0, 0) translateY(var(--aos-parallax-y, 0px)); }
+  .js .aos-variant-zoom-in { transform: scale(0.9) translateY(var(--aos-parallax-y, 0px)); filter: blur(2px); }
+  .js .aos-variant-tilt-in { transform: perspective(1000px) rotateX(6deg) rotateY(-6deg) translateY(var(--aos-parallax-y, 0px)); filter: blur(1px); }
+
+  .js .aos-in.aos-variant-fade-up,
+  .js .aos-in.aos-variant-slide-left,
+  .js .aos-in.aos-variant-slide-right,
+  .js .aos-in.aos-variant-zoom-in,
+  .js .aos-in.aos-variant-tilt-in {
+    transform: translate3d(0, 0, 0) translateY(var(--aos-parallax-y, 0px)) scale(1);
+    filter: blur(0);
+  }
   .animate-float {
     animation: float 3s ease-in-out infinite;
   }
@@ -119,13 +149,65 @@ All colors MUST be HSL.
     transition: var(--transition-smooth);
   }
 
-  .hover-scale:hover {
-    transform: scale(1.05) translateY(-5px);
+  @media (hover: hover) and (min-width: 768px) {
+    .hover-scale:hover {
+      transform: scale(1.05) translateY(-5px);
+    }
   }
 
   .hover-tilt:hover {
     transform: perspective(1000px) rotateX(5deg) rotateY(5deg) scale(1.02);
   }
+}
+
+/* AOS child/stagger helpers and micro-interactions */
+@keyframes aos-reveal-up {
+  from { opacity: 0; transform: translateY(18px); filter: blur(1px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes aos-reveal-left {
+  from { opacity: 0; transform: translateX(-22px); filter: blur(1px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes aos-reveal-right {
+  from { opacity: 0; transform: translateX(22px); filter: blur(1px); }
+  to { opacity: 1; transform: translateX(0); filter: blur(0); }
+}
+@keyframes bounce-in {
+  0% { transform: scale(0.8); opacity: 0; }
+  60% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); }
+}
+.aos-item { opacity: 1; }
+.js .aos-init .aos-item { opacity: 0; }
+.aos-in .aos-item {
+  animation: aos-reveal-up var(--aos-item-duration, 1300ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--aos-item-delay, 0ms);
+}
+.aos-item-left { opacity: 1; }
+.aos-item-right { opacity: 1; }
+.js .aos-init .aos-item-left { opacity: 0; }
+.js .aos-init .aos-item-right { opacity: 0; }
+.aos-in .aos-item-left { animation: aos-reveal-left var(--aos-item-duration, 1300ms) cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--aos-item-delay, 0ms); }
+.aos-in .aos-item-right { animation: aos-reveal-right var(--aos-item-duration, 1300ms) cubic-bezier(0.22,1,0.36,1) both; animation-delay: var(--aos-item-delay, 0ms); }
+
+.hover-tilt-strong:hover {
+  transform: perspective(1000px) rotateX(6deg) rotateY(6deg) translateY(-4px) scale(1.02);
+  transition: var(--transition-smooth);
+}
+
+@keyframes letter-reveal {
+  0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+.letter-reveal { display: inline-block; opacity: 0; animation: letter-reveal 1.2s cubic-bezier(0.22,1,0.36,1) forwards; }
+
+/* Ensure gradient text applies to animated letters as well */
+.gradient-text .letter-reveal {
+  background: inherit;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 @keyframes float {
@@ -173,4 +255,33 @@ All colors MUST be HSL.
   100% {
     transform: translateY(20px);
   }
+}
+
+/* Themed scrollbar matching site colors (non-intrusive) */
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(var(--primary)) hsl(var(--muted));
+}
+
+/* WebKit */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(var(--muted));
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gradient-button);
+  border-radius: 9999px;
+  border: 2px solid transparent; /* creates breathing room */
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gradient-accent);
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }

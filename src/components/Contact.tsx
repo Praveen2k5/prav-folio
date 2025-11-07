@@ -4,28 +4,41 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
+import { submitContact } from "@/lib/contact";
 
 const Contact = () => {
   const { toast } = useToast();
+  const [submitting, setSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     message: ""
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    toast({
-      title: "Message Sent! ✨",
-      description: "Thank you for reaching out. I'll get back to you soon!",
-    });
-    setFormData({ name: "", email: "", message: "" });
+    if (submitting) return;
+    setSubmitting(true);
+    try {
+      const result = await submitContact(formData);
+      if (!result.ok && "error" in result) {
+        toast({ title: "Failed to send", description: result.error, variant: "destructive" });
+      } else if (result.method === "webhook") {
+        toast({ title: "Message Sent! ✨", description: "Thanks! I'll get back to you soon." });
+        setFormData({ name: "", email: "", message: "" });
+      } else if (result.method === "mailto") {
+        // Navigate to the mailto link to open user's email client
+        window.location.href = result.mailtoUrl;
+      }
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const contactInfo = [
-    { icon: Mail, label: "Email", value: "praveen@example.com" },
-    { icon: Phone, label: "Phone", value: "+1 234 567 8900" },
-    { icon: MapPin, label: "Location", value: "Available Worldwide" }
+    { icon: Mail, label: "Email", value: "praveenguna2005@gmail.com" },
+    { icon: Phone, label: "Phone", value: "+91 96774 55852" },
+    { icon: MapPin, label: "Location", value: "Kumbakonam" }
   ];
 
   return (
@@ -37,36 +50,41 @@ const Contact = () => {
         <div className="absolute top-1/2 right-1/3 w-64 h-64 bg-accent/10 rounded-full blur-3xl animate-float" style={{ animationDelay: "2s" }} />
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 relative z-10">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-5xl md:text-6xl font-heading font-bold text-center mb-8 gradient-text">
+          <h2 className="text-4xl sm:text-5xl md:text-6xl font-heading font-bold text-center mb-8 gradient-text">
             Let's Create Together
           </h2>
-          <p className="text-center text-muted-foreground text-lg mb-16 max-w-2xl mx-auto">
+          <p className="text-center text-muted-foreground text-base sm:text-lg mb-12 sm:mb-16 max-w-2xl mx-auto px-2">
             Have a project in mind? Let's discuss how we can bring your vision to life.
           </p>
 
-          <div className="grid md:grid-cols-2 gap-12">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-12 items-start">
             {/* Contact Info */}
             <div className="space-y-8">
-              {contactInfo.map((info) => (
+              {contactInfo.map((info, idx) => (
                 <div
                   key={info.label}
-                  className="flex items-start gap-4 p-6 bg-card/30 backdrop-blur rounded-2xl border border-primary/10 hover:border-primary/30 transition-all hover-scale"
+                  className={`flex items-start gap-4 p-6 bg-card/30 backdrop-blur rounded-2xl border border-primary/10 hover:border-primary/30 transition-all hover-scale w-full ${idx % 2 === 0 ? "aos-item-left" : "aos-item-right"}`}
+                  style={{
+                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                    // @ts-ignore custom CSS var
+                    "--aos-item-delay": `${idx * 120}ms`,
+                  } as React.CSSProperties}
                 >
                   <div className="w-12 h-12 bg-gradient-button rounded-xl flex items-center justify-center flex-shrink-0">
                     <info.icon className="w-6 h-6 text-background" />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="text-sm text-muted-foreground mb-1">{info.label}</div>
-                    <div className="text-lg font-semibold">{info.value}</div>
+                    <div className="text-lg font-semibold break-words">{info.value}</div>
                   </div>
                 </div>
               ))}
             </div>
 
             {/* Contact Form */}
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-4 sm:space-y-6 max-w-md md:max-w-none w-full mx-auto">
               <div className="space-y-2">
                 <label htmlFor="name" className="text-sm font-medium">
                   Name
@@ -75,7 +93,12 @@ const Contact = () => {
                   id="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  className="bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl h-12"
+                  className="w-full bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl h-11 sm:h-12 text-sm sm:text-base aos-item-left"
+                  style={{
+                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                    // @ts-ignore custom CSS var
+                    "--aos-item-delay": `0ms`,
+                  } as React.CSSProperties}
                   placeholder="Your name"
                   required
                 />
@@ -90,7 +113,12 @@ const Contact = () => {
                   type="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  className="bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl h-12"
+                  className="w-full bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl h-11 sm:h-12 text-sm sm:text-base aos-item-right"
+                  style={{
+                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                    // @ts-ignore custom CSS var
+                    "--aos-item-delay": `120ms`,
+                  } as React.CSSProperties}
                   placeholder="your.email@example.com"
                   required
                 />
@@ -104,7 +132,12 @@ const Contact = () => {
                   id="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  className="bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl min-h-[150px] resize-none"
+                  className="w-full bg-card/50 backdrop-blur border-primary/20 focus:border-primary rounded-xl min-h-[120px] sm:min-h-[150px] resize-none text-sm sm:text-base aos-item-left"
+                  style={{
+                    // eslint-disable-next-line @typescript-eslint/ban-ts-comment
+                    // @ts-ignore custom CSS var
+                    "--aos-item-delay": `240ms`,
+                  } as React.CSSProperties}
                   placeholder="Tell me about your project..."
                   required
                 />
@@ -112,9 +145,10 @@ const Contact = () => {
 
               <Button
                 type="submit"
-                className="w-full bg-gradient-button hover:opacity-90 text-foreground py-6 text-lg font-semibold rounded-xl animate-glow shadow-glow-pink"
+                className="w-full bg-gradient-button hover:opacity-90 text-foreground py-4 sm:py-6 text-base sm:text-lg font-semibold rounded-xl animate-glow shadow-glow-pink disabled:opacity-60"
+                disabled={submitting}
               >
-                Send Message ✨
+                {submitting ? "Sending..." : "Send Message ✨"}
               </Button>
             </form>
           </div>

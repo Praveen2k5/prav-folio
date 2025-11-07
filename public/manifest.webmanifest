@@ -1,0 +1,17 @@
+{
+  "name": "Praveen G Portfolio",
+  "short_name": "Praveen G",
+  "description": "Portfolio of Praveen G - software developer crafting fast, reliable web apps with clean code and delightful UX.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "fullscreen",
+  "background_color": "#11121a",
+  "theme_color": "#11121a",
+  "icons": [
+    {
+      "src": "/favicon.ico",
+      "sizes": "48x48 64x64 96x96 128x128 256x256",
+      "type": "image/x-icon"
+    }
+  ]
+}

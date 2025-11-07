@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { Github, Linkedin, Instagram, Sparkles } from "lucide-react";
+import { Sheet, SheetContent, SheetTrigger, SheetClose } from "@/components/ui/sheet";
 
 const Navigation = () => {
   const [scrolled, setScrolled] = useState(false);
@@ -23,16 +24,16 @@ const Navigation = () => {
   const navItems = ["About", "Projects", "Services", "Contact"];
   
   const socialLinks = [
-    { icon: Github, href: "https://github.com", label: "GitHub" },
-    { icon: Linkedin, href: "https://linkedin.com", label: "LinkedIn" },
-    { icon: Instagram, href: "https://instagram.com", label: "Instagram" },
+    { icon: Github, href: "https://github.com/Praveen2k5", label: "GitHub" },
+    { icon: Linkedin, href: "https://www.linkedin.com/in/praveen-g-b56994268/", label: "LinkedIn" },
+    { icon: Instagram, href: "https://www.instagram.com/ohh.itz_prav/", label: "Instagram" },
   ];
 
   return (
     <>
       {/* Creative floating navbar */}
       <nav
-        className={`fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
+        className={`hidden lg:block fixed top-6 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 ${
           scrolled ? "scale-95" : "scale-100"
         }`}
         onMouseEnter={() => setIsHovered(true)}
@@ -137,20 +138,61 @@ const Navigation = () => {
       </nav>
 
       {/* Mobile menu button - appears on small screens */}
-      <button
-        className="lg:hidden fixed top-6 right-6 z-50 w-12 h-12 flex items-center justify-center bg-card/80 backdrop-blur-xl border border-primary/20 rounded-full shadow-lg"
-        onClick={() => {
-          // Toggle mobile menu - simplified for now
-          const firstSection = document.getElementById("about");
-          if (firstSection) firstSection.scrollIntoView({ behavior: "smooth" });
-        }}
-      >
-        <div className="flex flex-col gap-1.5">
-          <span className="w-5 h-0.5 bg-gradient-button rounded-full" />
-          <span className="w-5 h-0.5 bg-gradient-button rounded-full" />
-          <span className="w-3 h-0.5 bg-gradient-button rounded-full" />
-        </div>
-      </button>
+      <Sheet>
+        <SheetTrigger asChild>
+          <button
+            className="lg:hidden fixed top-6 right-6 z-50 w-12 h-12 flex items-center justify-center bg-card/80 backdrop-blur-xl border border-primary/20 rounded-full shadow-lg"
+            aria-label="Open menu"
+          >
+            <div className="flex flex-col gap-1.5">
+              <span className="w-5 h-0.5 bg-gradient-button rounded-full" />
+              <span className="w-5 h-0.5 bg-gradient-button rounded-full" />
+              <span className="w-3 h-0.5 bg-gradient-button rounded-full" />
+            </div>
+          </button>
+        </SheetTrigger>
+        <SheetContent side="right" className="border-l border-primary/20 bg-card/95 backdrop-blur-xl">
+          <div className="flex items-center justify-between mb-6">
+            <button
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="relative group"
+            >
+              <div className="flex items-center gap-2">
+                <Sparkles className="w-5 h-5 text-primary animate-pulse" />
+                <span className="text-xl font-heading font-bold gradient-text whitespace-nowrap">Praveen G</span>
+              </div>
+            </button>
+          </div>
+          <div className="flex flex-col gap-4">
+            {navItems.map((item) => (
+              <SheetClose asChild key={item}>
+                <button
+                  onClick={() => scrollToSection(item.toLowerCase())}
+                  className="text-lg font-semibold text-foreground/90 hover:text-foreground text-left px-2 py-2 rounded-md hover:bg-muted/50 transition"
+                >
+                  {item}
+                </button>
+              </SheetClose>
+            ))}
+          </div>
+          <div className="mt-6 h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent" />
+          <div className="mt-4 flex items-center gap-3">
+            {socialLinks.map((social) => (
+              <a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative w-10 h-10 flex items-center justify-center rounded-full bg-muted/70 hover:bg-muted transition"
+                aria-label={social.label}
+              >
+                <div className="absolute inset-0 rounded-full bg-gradient-button opacity-0 group-hover:opacity-30 blur-md transition-opacity" />
+                <social.icon className="w-5 h-5 text-foreground group-hover:text-background relative z-10" />
+              </a>
+            ))}
+          </div>
+        </SheetContent>
+      </Sheet>
     </>
   );
 };

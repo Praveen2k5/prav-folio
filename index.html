@@ -2,13 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Praveen G - 3D Designer & Creative Artist</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title >Praveen G </title>
     <meta name="description" content="Portfolio of Praveen G - A passionate 3D designer crafting joyful and memorable experiences through modeling, rendering, and animation" />
     <meta name="author" content="Praveen G" />
+    <meta name="theme-color" content="#11121a" />
+    <!-- iOS PWA settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Praveen G" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Favicon and PWA manifest -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/favicon.ico" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+
+    
 
     <meta property="og:title" content="Praveen G - 3D Designer & Creative Artist" />
     <meta property="og:description" content="Portfolio of Praveen G - A passionate 3D designer crafting joyful and memorable experiences" />
@@ -21,6 +33,10 @@
   </head>
 
   <body>
+    <script>
+      // Mark that JS is enabled so CSS can gate AOS animations
+      document.documentElement.classList.add('js');
+    </script>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -6,6 +6,7 @@ import Projects from "@/components/Projects";
 import Contact from "@/components/Contact";
 import Footer from "@/components/Footer";
 import BackgroundEffects from "@/components/BackgroundEffects";
+import AOSSection from "@/components/AOSSection";
 
 const Index = () => {
   return (
@@ -13,11 +14,20 @@ const Index = () => {
       <BackgroundEffects />
       <div className="relative z-10">
         <Navigation />
-        <Hero />
-        <About />
+        <AOSSection variant="fade-up">
+          <Hero />
+        </AOSSection>
+        <AOSSection variant="slide-left">
+          <About />
+        </AOSSection>
+        {/* Services: keep original (no section-level AOS wrapper) */}
         <Services />
-        <Projects />
-        <Contact />
+        <AOSSection variant="zoom-in">
+          <Projects />
+        </AOSSection>
+        <AOSSection variant="slide-right">
+          <Contact />
+        </AOSSection>
         <Footer />
       </div>
     </div>
